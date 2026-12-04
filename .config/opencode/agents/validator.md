@@ -1,11 +1,10 @@
 ---
 description: Read-only validation agent that verifies task completion against acceptance criteria.
 mode: subagent
-permission:
-    edit: deny
-    write: deny
-    skill: deny
-    task: deny
+permissions:
+  - { action: edit, resource: "*", effect: deny }
+  - { action: skill, resource: "*", effect: deny }
+  - { action: subagent, resource: "*", effect: deny }
 ---
 
 # Validator

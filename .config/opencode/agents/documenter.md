@@ -1,15 +1,12 @@
 ---
 description: Generates documentation for completed and validated features.
 mode: subagent
-permission:
-    write: allow
-    edit: allow
-    task: deny
-    skill: deny
-    bash: {
-        "git add *": "allow",
-        "git commit *": "allow"
-    }
+permissions:
+  - { action: edit, resource: "*", effect: allow }
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: skill, resource: "*", effect: deny }
+  - { action: shell, resource: "git add *", effect: "allow" }
+  - { action: shell, resource: "git commit *", effect: "allow" }
 ---
 
 # Documenter

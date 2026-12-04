@@ -1,138 +1,153 @@
 {
-  "$schema": "https://opencode.ai/config.json",
-  "disabled_providers": [],
-  "agent": {
+  "agents": {
     "general": {
-        "mode": "primary",
-        "permission": {
-            "external_directory": {
-                "~/.config/opencode/**": "allow"
-            }
-        }
+      "mode": "primary",
+      "permissions": [
+        { "action": "external_directory", "resource": "~/.config/opencode/**", "effect": "allow" }
+      ]
     },
-    "build": {
-        "disable": true
-    },
-    "plan": {
-        "disable": true
-    },
-    "explore": {
-        "disable": true
-    },
-    "scout": {
-        "disable": true
-    }
+    "build":  { "disabled": true },
+    "plan":   { "disabled": true },
+    "explore": { "disabled": true }
+    // NOTE: "scout" removed — V2 has no built-in scout agent
   },
-  "permission": {
-    "*": "ask",
-    "edit": "allow",
-    "read": "allow",
-    "grep": "allow",
-    "glob": "allow",
-    "skill": "allow",
-    "task": "allow", // Allows subagents
-    "todowrite": "allow",
-    "webfetch": "allow",
-    "websearch": "allow",
-    "question": "allow",
-    "external_directory": {
-        "/tmp/**": "allow"
-    },
-    "doom_loop": "allow",
-    "bash": {
-        // Default
-        "*": "ask",
+  "permissions": [
+    { "action": "*",      "resource": "*",      "effect": "ask" },
+    { "action": "edit",   "resource": "*",      "effect": "allow" },
+    { "action": "read",   "resource": "*",      "effect": "allow" },
+    { "action": "grep",   "resource": "*",      "effect": "allow" },
+    { "action": "glob",   "resource": "*",      "effect": "allow" },
+    { "action": "skill",  "resource": "*",      "effect": "allow" },
+    { "action": "subagent", "resource": "*",    "effect": "allow" },
+    { "action": "webfetch", "resource": "*",    "effect": "allow" },
+    { "action": "websearch", "resource": "*",   "effect": "allow" },
+    { "action": "question", "resource": "*",    "effect": "allow" },
+    { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
 
-        // Basic bash commands
-        "grep *": "allow",
-        "rg *": "allow",
-        "pwd *": "allow",
-        "true": "allow",
-        "tail *": "allow",
-        "head *": "allow",
-        "diff *": "allow",
-        "find *": "allow",
-        "sort *": "allow",
-        "ls *": "allow",
-        "cat *": "allow",
-        "echo *": "allow",
-        "test *": "allow",
-        "cd *": "allow",
-        "wc *": "allow",
-        "mkdir *": "allow",
-        "which *": "allow",
-        "touch *": "allow",
-        "cp *": "allow",
-        "make build *": "allow",
-
-        // Git commands
-        "git log *": "allow",
-        "git * log *": "allow", // with arguments like -C for path
-        "git diff *": "allow",
-        "git * diff *": "allow",
-        "git show *": "allow",
-        "git * show *": "allow",
-        "git status *": "allow",
-        "git * status *": "allow",
-        "git branch --list *": "allow",
-        "git * branch --list *": "allow",
-        "git ls-files *": "allow",
-        "git * ls-files *": "allow",
-        "git worktree list": "allow",
-        "git * worktree list": "allow",
-        "git diff *": "allow",
-        "git * diff *": "allow",
-        "git rev-parse *": "allow",
-        "git * rev-parse *": "allow",
-
-        // Rust commands
-        "cargo check *": "allow",
-        "cargo build *": "allow",
-        "cargo test *": "allow",
-        "cargo clippy *": "allow",
-        "cargo fmt *": "allow",
-
-        // Npm commands
-        "npm run *": "allow",
-        "npm install": "allow",
-        "npm test *": "allow",
-        "npx eslint *": "allow"
-    }
-  },
+    // shell: default ask (covered by the * rule above), then specific allows
+    { "action": "shell", "resource": "grep *", "effect": "allow" },
+    { "action": "shell", "resource": "rg *", "effect": "allow" },
+    { "action": "shell", "resource": "du *", "effect": "allow" },
+    { "action": "shell", "resource": "pwd *", "effect": "allow" },
+    { "action": "shell", "resource": "true", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "diff *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "sort *", "effect": "allow" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "cat *", "effect": "allow" },
+    { "action": "shell", "resource": "echo *", "effect": "allow" },
+    { "action": "shell", "resource": "test *", "effect": "allow" },
+    { "action": "shell", "resource": "cd *", "effect": "allow" },
+    { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "sed *", "effect": "allow" },
+    { "action": "shell", "resource": "sed * -i *", "effect": "allow" },
+    { "action": "shell", "resource": "sed * -n *", "effect": "allow" },
+    { "action": "shell", "resource": "mkdir *", "effect": "allow" },
+    { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "touch *", "effect": "allow" },
+    { "action": "shell", "resource": "cp *", "effect": "allow" },
+    { "action": "shell", "resource": "make build *", "effect": "allow" },
+    { "action": "shell", "resource": "continue", "effect": "allow" },
+    { "action": "shell", "resource": "read *", "effect": "allow" },
+    { "action": "shell", "resource": "xdd *", "effect": "allow" },
+    { "action": "shell", "resource": "uniq *", "effect": "allow" },
+    { "action": "shell", "resource": "md5sum *", "effect": "allow" },
+    { "action": "shell", "resource": "stat *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git * log *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git * diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git * show *", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git * status *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch --list *", "effect": "allow" },
+    { "action": "shell", "resource": "git * branch --list *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch --show-current *", "effect": "allow" },
+    { "action": "shell", "resource": "git * branch --show-current *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch -a", "effect": "allow" },
+    { "action": "shell", "resource": "git * branch -a", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+    { "action": "shell", "resource": "git * ls-files *", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-tree *", "effect": "allow" },
+    { "action": "shell", "resource": "git * ls-tree *", "effect": "allow" },
+    { "action": "shell", "resource": "git worktree list", "effect": "allow" },
+    { "action": "shell", "resource": "git * worktree list", "effect": "allow" },
+    { "action": "shell", "resource": "git merge-base *", "effect": "allow" },
+    { "action": "shell", "resource": "git * merge-base *", "effect": "allow" },
+    { "action": "shell", "resource": "git rev-parse *", "effect": "allow" },
+    { "action": "shell", "resource": "git * rev-parse *", "effect": "allow" },
+    { "action": "shell", "resource": "git blame *", "effect": "allow" },
+    { "action": "shell", "resource": "git * blame *", "effect": "allow" },
+    { "action": "shell", "resource": "git check-ignore *", "effect": "allow" },
+    { "action": "shell", "resource": "git * check-ignore *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo check *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo build *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo test *", "effect": "allow" },
+    { "action": "shell", "resource": "RUST_BACKTRACE=1 cargo test *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo clippy *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo fmt *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo search *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo tree *", "effect": "allow" },
+    { "action": "shell", "resource": "cargo doc *", "effect": "allow" },
+    { "action": "shell", "resource": "rustc *", "effect": "allow" },
+    { "action": "shell", "resource": "npm run *", "effect": "allow" },
+    { "action": "shell", "resource": "npm install", "effect": "allow" },
+    { "action": "shell", "resource": "npm install 2>&1", "effect": "allow" },
+    { "action": "shell", "resource": "npm test *", "effect": "allow" },
+    { "action": "shell", "resource": "npx eslint *", "effect": "allow" },
+    { "action": "shell", "resource": "npx svelte-check *", "effect": "allow" },
+    { "action": "shell", "resource": "npx vitest run *", "effect": "allow" },
+    { "action": "shell", "resource": "npx tsc *", "effect": "allow" },
+    { "action": "shell", "resource": "python -m pytest", "effect": "allow" },
+    { "action": "shell", "resource": "python3 -m pytest", "effect": "allow" },
+    { "action": "shell", "resource": "python --version", "effect": "allow" },
+    { "action": "shell", "resource": "python3 --version", "effect": "allow" },
+    { "action": "shell", "resource": "pip list", "effect": "allow" }
+  ],
   "compaction": {
     "auto": true,
-    "prune": true,
-    "reserved": 10000
+    "buffer": 10000
+    // "prune" removed — no V2 equivalent (ignored with a warning)
   },
-  "provider": {
+  "providers": {
     "llama-swap": {
       "name": "Llama Swap",
-      "npm": "@ai-sdk/openai-compatible",
-      "options": {
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
         "baseURL": "http://10.66.1.30:9292/v1"
       },
       "models": {
         "qwen3.6:35b-a3b:thinking-coding": {
-          "name": "Qwen 3.6 35B A3B"
+          "name": "Qwen 3.6 35B A3B",
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
         },
         "qwen3.6:27b:thinking-coding": {
           "name": "Qwen 3.6 27B",
-          "limit": {
-            "context": 200000,
-            "output": 16384
-          }
+          "limit": { "context": 200000, "output": 16384 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
         },
         "qwen3.6:27b-mtp:thinking-coding": {
           "name": "Qwen 3.6 27B MTP",
-          "limit": {
-            "context": 200000,
-            "output": 16384
-          }
+          "limit": { "context": 200000, "output": 16384 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        },
+        "qwen3.8:27b-mtp:thinking-coding": {
+          "name": "Qwen 3.8 27B MTP",
+          "limit": { "context": 200000, "output": 16384 },
+          "capabilities": { "tools": true, "input": ["text"], "output": ["text"] }
+        },
+        "qwen3.8:27b-mtp-vision:thinking-coding": {
+          "name": "Qwen 3.8 27B MTP Vision"//,
+         // "limit": { "context": 200000, "output": 16384 },
+         // "capabilities": { "tools": true, "input": ["text", "image"], "output": ["text"] }
         }
       }
     }
   },
-  "plugin": [
+  "plugins": [
     "@mohak34/opencode-notifier@latest"
   ]
 }

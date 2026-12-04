@@ -1,18 +1,15 @@
 ---
 description: Focused engineering agent that executes ONE task at a time. Builds, implements, creates.
 mode: subagent
-permission:
-    edit: allow
-    write: allow
-    task: deny
-    skill: deny
-    bash:
-        "bash ~/.config/opencode/scripts/worktree-create.sh *": allow
-        "bash ~/.config/opencode/scripts/worktree-merge.sh *": allow
-        "sed *": deny
-        "python*": deny
-        "git add *": allow
-        "git commit *": allow
+permissions:
+  - { action: edit, resource: "*", effect: allow }
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: skill, resource: "*", effect: deny }
+  - { action: shell, resource: "bash ~/.config/opencode/scripts/worktree-create.sh *", effect: allow }
+  - { action: shell, resource: "bash ~/.config/opencode/scripts/worktree-merge.sh *", effect: allow }
+  - { action: shell, resource: "python*", effect: deny }
+  - { action: shell, resource: "git add *", effect: allow }
+  - { action: shell, resource: "git commit *", effect: allow }
 ---
 
 # Builder

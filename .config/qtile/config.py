@@ -142,6 +142,12 @@ def start_once():
     # Set the cursor to something sane in X
     subprocess.Popen(['xsetroot', '-cursor_name', 'left_ptr'])
 
+    # Import display variables inot systemd user session
+    subprocess.run(["systemctl", "--user", "import-environment", "DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=Qtile"])
+
+    # Start the graphical session for systemd services that depend on it
+    subprocess.run(["systemctl", "--user", "start", "qtile-session.target"])
+
 @hook.subscribe.startup
 def start_always():
     subprocess.call([f"{home}/.config/qtile/scripts/autostart.sh"])
@@ -159,6 +165,41 @@ def get_lat_lon():
     except:
         subprocess.call(['notify-send', '--app-name=qtile', "Unknown error"])
         return None, None
+
+LABELS = {
+    "performance": "\uf0e7 PRF",   # fa-bolt
+    "balanced": "\uf624 BAL",      # fa-gauge
+    "power-saver": "\uf06c SAV",   # fa-leaf
+}
+
+def get_tlp_profile():
+    try:
+        out = subprocess.check_output(["tlp-stat", "-m"], text=True).strip().lower()
+        for key, label in LABELS.items():
+            if key in out:
+                return label
+        return f"\uf0e7 {out.upper()}"
+    except Exception:
+        return "\uf0e7 ?"
+
+def cycle_tlp_profile(qtile):
+    try:
+        current = subprocess.check_output(["tlp-stat", "-m"], text=True).strip().lower()
+        next_map = {
+            "performance": "balanced",
+            "balanced": "power-saver",
+            "power-saver": "performance",
+        }
+        for key, nxt in next_map.items():
+            if key in current:
+                subprocess.Popen(["tlpctl", nxt])
+                w = qtile.widgets_map.get("tlp_widget")
+                if w:
+                    w.update(LABELS[nxt])
+                    w.bar.draw()
+                break
+    except Exception:
+        pass
 #endregion
 
 #region KEYBINDS
@@ -520,6 +561,17 @@ def init_right_widgets_list():
         #    ipinfo_api_key = os.environ['IPINFO_API_KEY'],
         #    # update_interval = 30,
         #),
+        #widget.GenPollText(
+        #    name = "tlp_widget",
+        #    font = widget_defaults['icon_font'],
+        #    fontsize = widget_defaults['fontsize'],
+        #    background = widget_defaults['background_alt'],
+        #    foreground = widget_defaults['foreground'],
+        #    func = get_tlp_profile,
+        #    update_interval = 5,
+        #    padding = 8,
+        #    mouse_callbacks = {"Button1": lazy.function(cycle_tlp_profile)},
+        #),
         widget.Image(
             filename = f"{home}/.config/qtile/res/slant_left_two_tone.png",
         ),
@@ -655,6 +707,7 @@ floating_layout = layout.Floating(float_rules=[
     Match(wm_class='Open File'),
     Match(wm_class='xfreerdp'),
     Match(title='flameshot'),
+    Match(wm_class='openlogi-action-ring')
 ], fullscreen_border_width = 0, border_width = 0)
 
 auto_fullscreen = True

@@ -1,13 +1,12 @@
 ---
 description: Analyzes requirements and produces implementation plans. Uses the plan-with-team skill for format and process.
 mode: all
-permission:
-    write: allow
-    bash: deny
-    task: deny
-    skill:
-        "*": deny
-        "plan-with-team": allow
+permissions:
+  - { action: edit, resource: "*", effect: allow }
+  - { action: shell, resource: "*", effect: deny }
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: skill, resource: "*", effect: deny }
+  - { action: skill, resource: "plan-with-team", effect: allow }
 ---
 
 # Planner

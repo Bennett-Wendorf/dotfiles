@@ -17,15 +17,16 @@ autorandr -c
 
 #starting user applications at boot time
 #nitrogen --restore &
+run xssproxy & # listen for screen saver inhibit requests (needed for Moonlight)
 variety &
 #megasync &
-run nextcloud &
+#run nextcloud &
 # run onedrive_tray &
-screenrotator &
+#screenrotator &
 run greenclip daemon &
 #wal -restore &
 $HOME/scripts/xss-lock.sh
 $HOME/scripts/xidlehook.sh
 xset s off -dpms
 eww daemon &
-run solaar -w hide &
+# run solaar -w hide &

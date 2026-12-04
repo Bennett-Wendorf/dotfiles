@@ -59,11 +59,15 @@ alias ...="cd ../.."
 # UWL VPN
 alias vpn="PREV_DIR=pwd; cd $HOME/files/TokenVpn; pipenv run python token_vpn.py; cd $PREV_DIR"
 
-#Git
+# Git
 alias dotfiles="/usr/bin/git --git-dir=/home/bennett/.dotfiles --work-tree=/home/bennett"
 
 # BIOS
 alias bios="sudo dmidecode -t bios -q"
+
+# Bound yay (and child processes) so compilation doesn't cripple UI
+alias yay='systemd-run --user --scope -p CPUWeight=10 -p IOWeight=10 taskset -c 2-7 nice -n 10 ionice -c2 -n7 yay'
+alias yayfast='\command yay'
 
 # Update Caddyfile
 updatecaddy() {

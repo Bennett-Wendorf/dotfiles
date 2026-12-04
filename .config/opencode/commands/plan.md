@@ -14,8 +14,6 @@ You are about to create an implementation plan. Before proceeding, review the co
 - Ask the user what they want to build
 - Ask for the project number and project name
 
-Once confirmed, load the plan-with-team skill and follow its instructions:
-
-@~/.config/opencode/skills/plan-with-team/SKILL.md
+Once confirmed, use the `skill` tool to load `plan-with-team` and follow its instructions.
 
 $ARGUMENTS
